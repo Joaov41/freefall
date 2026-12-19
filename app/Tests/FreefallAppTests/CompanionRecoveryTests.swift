@@ -81,6 +81,8 @@ struct CompanionRecoveryTests {
         s.events.disconnected(ClientSession.driveNeedsInputTap)
         #expect(starts() == 0 && state.reconnectAttempt == 0)
         #expect(state.status == .unreachable(ClientSession.driveNeedsInputTap))
+        // The popover and Settings read the detail from brainNote.
+        #expect(state.brainNote == ClientSession.driveNeedsInputTap)
     }
 
     @Test func driveTapRefusalNamesBothPermissionsAndWhere() {
